@@ -1,0 +1,22 @@
+# Production setup for the NixOS homelab (homelab.sites in the nix config).
+#
+# The server has no login: anyone who reaches it can switch the lights. So it
+# is published on the LAN only (port 3333, as before, so existing shortcuts
+# keep working) and should get no public DNS record.
+#
+# No state and no secrets: the WLED addresses and the /off colour are set
+# here. Change WLED_IPS when an ESP gets a new address.
+
+services:
+  wled-control:
+    build: .
+    restart: unless-stopped
+    environment:
+      PORT: 3333
+      WLED_IPS: 192.168.178.53,192.168.178.76,192.168.178.80
+      WLED_R: 180
+      WLED_G: 190
+      WLED_B: 254
+      WLED_A: 255
+    ports:
+      - "3333:3333"
